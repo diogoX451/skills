@@ -37,12 +37,17 @@ def read_energy(path, region=None):
     return energy, fps
 
 
-def analyze(energy, fps, static_thr=0.35, cut_thr=9.0, max_static=0.8, max_shot=3.5, hook_window=1.0):
+def analyze(energy, fps, static_thr=0.35, cut_thr=4.0, max_static=0.8, max_shot=3.5, hook_window=1.0):
     n = len(energy)
     dur = n / fps
     srt = sorted(energy[1:]) or [0.0]
     median = srt[len(srt) // 2]
-    cuts = [i for i in range(1, n) if energy[i] > cut_thr and energy[i] > 3 * max(energy[i - 1], energy[min(i + 1, n - 1)], 0.5)]
+    cuts = []
+    for i in range(max(1, round(0.25 * fps)), n):  # a cut: a jump well above the local median; the opening burst is not a cut
+        around = sorted(energy[max(1, i - 6):i] + energy[i + 1:i + 7]) or [0.0]
+        if energy[i] > cut_thr and energy[i] > 2.0 * max(around[len(around) // 2], 0.5):
+            if not cuts or i - cuts[-1] > 0.25 * fps:  # a camera whip right after a cut is the same cut
+                cuts.append(i)
     bounds = [0] + cuts + [n]
     shots = [(b - a) / fps for a, b in zip(bounds, bounds[1:]) if b > a]
     statics, run = [], None
