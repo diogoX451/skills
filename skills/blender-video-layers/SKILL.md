@@ -1,6 +1,6 @@
 ---
 name: blender-video-layers
-description: Create any video layer with Blender driven by code — 3D shots, product hero shots, explainer inserts, animated charts, transparent overlays — rendered on the GPU (EEVEE or Cycles) with label anchors for 2D text in any editor (Remotion, After Effects, Premiere, ffmpeg). Built around dynamism: a hook on frame 1, something moving in every frame, camera energy (whip-in, push-in, orbit, crash zoom, handheld), beat-synced accents, plus an audit that measures motion and flags static stretches, weak hooks and slow cuts. Use when asked for 3D animation, Blender shots, "make it more dynamic/animated", Reels/Shorts/TikTok 3D, or a reusable motion layer.
+description: 'Create any video layer with Blender driven by code — 3D shots, product hero shots, explainer inserts, animated charts, transparent overlays — rendered on the GPU (EEVEE or Cycles) with label anchors for 2D text in any editor (Remotion, After Effects, Premiere, ffmpeg). Built around dynamism: a hook on frame 1, something moving in every frame, camera energy (whip-in, push-in, orbit, crash zoom, handheld), beat-synced accents, plus an audit that measures motion and flags static stretches, weak hooks and slow cuts. Use when asked for 3D animation, Blender shots, "make it more dynamic/animated", Reels/Shorts/TikTok 3D, or a reusable motion layer.'
 ---
 
 # Blender video layers
