@@ -1,6 +1,6 @@
 ---
 name: blender-video-layers
-description: 'Create any video layer with Blender driven by code — 3D shots, product hero shots, explainer inserts, animated charts, transparent overlays — rendered on the GPU (EEVEE or Cycles) with label anchors for 2D text in any editor (Remotion, After Effects, Premiere, ffmpeg). Built around dynamism: a hook on frame 1, something moving in every frame, camera energy (whip-in, push-in, orbit, crash zoom, handheld), beat-synced accents, plus an audit that measures motion and flags static stretches, weak hooks and slow cuts. Use when asked for 3D animation, Blender shots, "make it more dynamic/animated", Reels/Shorts/TikTok 3D, or a reusable motion layer.'
+description: 'Create any video layer with Blender driven by code — 3D shots, product hero shots, explainer inserts, animated charts, transparent overlays — rendered on the GPU (EEVEE or Cycles) with label anchors for 2D text in any editor (Remotion, After Effects, Premiere, ffmpeg). Built around dynamism: a hook on frame 1, something moving in every frame, camera energy (whip-in, push-in, orbit, crash zoom, handheld), beat-synced accents, variety across a series (new set, new effect, new emotional arc every video), plus an audit that measures motion and flags static stretches, weak hooks and slow cuts. Use when asked for 3D animation, Blender shots, "make it more dynamic/animated", Reels/Shorts/TikTok 3D, or a reusable motion layer.'
 ---
 
 # Blender video layers
@@ -50,6 +50,11 @@ rules it rose to 55%, with a first second at 3× the typical motion energy (it w
    calm state changes. Linear only for constant drifts. Stagger groups by 60–120 ms (`stagger`).
 6. **Physicality:** squash on landing, overshoot on pops, drag on paper/confetti (`drag_fall`), motion blur on (default).
 7. **Depth:** shallow depth of field on inserts (f/2–2.8), foreground/background layers, low or high angles for the hook.
+8. **Never the same video twice (series).** In a recurring series the audience notices the same set, the same effects and the
+   same story beat before they notice the topic. Log each video's set, effects and emotional arc. The next one changes the
+   set, reuses at most one effect and brings at least one thing never seen before (a set, an effect, a camera move). Check
+   it with a script before publishing, not by memory. Characters need eyes and a mouth that moves with the voice: viewers
+   bond with faces. See "Series variety" and "Faces that talk" in `references/dynamism.md`.
 
 ## Craft defaults
 

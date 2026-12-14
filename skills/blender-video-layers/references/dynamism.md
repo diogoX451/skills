@@ -74,3 +74,45 @@ compressed, calm frames. f/2–2.8 for inserts (background melts), f/5.6+ when t
 | A promise / result | Hero object rotating on a pedestal, rim light, parts popping with labels | the product name |
 
 Labels for these come from `Anchor`s and are drawn by the editor, short (≤ 3 words), anchored on the object surface.
+
+## Series variety (rule 8)
+
+What made a daily series feel repetitive in practice: same room, same two inserts, same story shape, every day. The fix
+is mechanical, because memory fails under a daily schedule:
+
+1. **Log a signature per video:** set name, effect names, emotional arc, hero camera move. Keep it in the shot/plan file,
+   so a script can read it.
+2. **Gate before publishing:** reject when the set repeats one of the last 2 videos, when more than 1 effect repeats the
+   previous video, or when nothing in the video is new (no set or effect ever used before).
+3. **Make sets swappable:** keep the same blocking (character marks, a work surface at a fixed height, a free zone for
+   inserts), so every camera plan and effect works in every set. A new set is then just environment, light, weather
+   and time of day: kitchen at night with rain on the glass, school cafeteria with bunting, public office with a big
+   clock, street market, delivery van at dawn.
+4. **Rotate emotional arcs:** fear of losing what you built, the sleepless night, the first win, family pride, the
+   delivery that matters to someone, the comeback after a mistake. The fact or tip is the key that resolves the story,
+   not the story itself.
+
+## Faces that talk
+
+Simple faces read well even on clay characters: eye whites + dark iris + a tiny emissive catchlight, eyebrows, nose,
+cheeks, and a mouth made of a center segment plus two corner pivots (rotate the corners up to smile, down to frown) and a
+dark ellipse that opens below it. Animate only transforms (location, rotation, scale), so a per-frame keyframe loop
+catches everything. Blink by scaling the eye group vertically to ~6% for ~0.15 s every 2–4 s (random, sometimes
+double). Drive the mouth with the real voice:
+
+```python
+def envelope(path, per_second=100):  # loudness 0..1 every 10 ms
+    import subprocess, numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32)
+    n = 8000 // per_second
+    rms = np.sqrt(np.mean(x[: len(x) // n * n].reshape(-1, n) ** 2, axis=1))
+    return np.clip(rms / (np.percentile(rms, 95) + 1e-6), 0, 1.2)
+
+# mouth open at video time t, for a line whose audio starts at `start` and plays at `rate`x:
+# v = env[int((t - start) * rate * 100)]; open = clamp((v - 0.1) / 0.65)
+```
+
+Map emotions to a few numbers (brow height, brow tilt, eye openness, mouth curve, mouth open at rest) and blend them with
+the same transition as the body pose.
