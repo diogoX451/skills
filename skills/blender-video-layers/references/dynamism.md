@@ -94,25 +94,28 @@ is mechanical, because memory fails under a daily schedule:
 
 ## Faces that talk
 
-Simple faces read well even on clay characters: eye whites + dark iris + a tiny emissive catchlight, eyebrows, nose,
-cheeks, and a mouth made of a center segment plus two corner pivots (rotate the corners up to smile, down to frown) and a
-dark ellipse that opens below it. Animate only transforms (location, rotation, scale), so a per-frame keyframe loop
-catches everything. Blink by scaling the eye group vertically to ~6% for ~0.15 s every 2–4 s (random, sometimes
-double). Drive the mouth with the real voice:
+Stickers on a sphere read as cheap. This is what works on clay characters:
 
-```python
-def envelope(path, per_second=100):  # loudness 0..1 every 10 ms
-    import subprocess, numpy as np
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
-                         capture_output=True, check=True).stdout
-    x = np.frombuffer(raw, np.int16).astype(np.float32)
-    n = 8000 // per_second
-    rms = np.sqrt(np.mean(x[: len(x) // n * n].reshape(-1, n) ** 2, axis=1))
-    return np.clip(rms / (np.percentile(rms, 95) + 1e-6), 0, 1.2)
+- **Eyes:** an eyeball sunk ~40% into the head, with an iris and a pupil as spherical caps on its surface and a tiny
+  emissive catchlight. **Aim both irises at one focus point ~1 m in front of the face:** eyes oriented by the
+  skin normal of a round head diverge ~20° each and read as cross-eyed. Add **eyelids as skin-colored hemispherical caps** (slightly bigger radius, with solidify) that
+  rotate around the eyeball center. Rotation about the side axis sets the lid height: front edge height = −sin(angle).
+  Rotation about the front axis tilts it (sad: inner corner up; angry: inner corner down). Blink = upper lid down to
+  −0.97 for ~0.15 s every 2–4 s; smile = lower lid up. Add a lash tube along the upper-lid rim.
+- **Mouth:** one grid mesh whose rows are bands: lower lip, tongue, dark interior, upper teeth, upper lip. Teeth and
+  tongue are fractions of the opening, so they never poke outside. Project every vertex onto the head surface, give
+  the lips a small outward bump and sink their outer edge below the skin, so they blend in. Make **one shape key per
+  mouth shape** plus a "smile" key with slider_min −1. Keyframe the key values every frame next to the transforms.
+- **Lip sync:** [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) (MIT, offline, ~0.2 s per second of
+  audio) turns a wav into timed mouth shapes A–H/X. Its `-r phonetic` recognizer works for any language. Cross-fade
+  each new shape in ~70 ms of audio time. If the voice plays sped up, map video time t to audio time (t − start) × rate.
 
-# mouth open at video time t, for a line whose audio starts at `start` and plays at `rate`x:
-# v = env[int((t - start) * rate * 100)]; open = clamp((v - 0.1) / 0.65)
+```bash
+rhubarb -q -r phonetic -f json -o line.json line.wav   # {"mouthCues": [{"start": 0.12, "end": 0.18, "value": "C"}, ...]}
 ```
 
-Map emotions to a few numbers (brow height, brow tilt, eye openness, mouth curve, mouth open at rest) and blend them with
-the same transition as the body pose.
+- **Tunable:** keep every size, color, emotion and mouth shape in one JSON file. Render a contact sheet that shows
+  every emotion and mouth shape close up in one image (one frame per item, tiled), and tune by looking at it. Emotions
+  are a few numbers (brow height and tilt, lid openness, lower-lid raise, mouth curve, mouth open at rest) blended with
+  the same transition as the body pose.
+- **Fallback:** without Rhubarb, drive mouth openness from the loudness envelope (RMS every 10 ms, normalized by its 95th percentile).
